@@ -1,34 +1,61 @@
+import ClienteModelo from "./cliente_modelo.js";
+import { api_modelo } from "./api_modelo.js";
+
 function hacer_bucle() {
 
     for (let i = 0; i < 100000; i++) {
 
     }
+
 }
 
-function hacer_saludo() {
+function hacer_saludo(nombre) {
+
     hacer_bucle();
-    console.log("hola mundo..");
+
+    console.log("Hola " + nombre);
+
+    document.getElementById("saludo").innerHTML = "Hola " + nombre;
+
 }
 
-const info_cliente = {
-    "nombre": "joel",
-    "apellido": "arias",
-    "rol": "vendedor"
-};
+const boton_enviar = document.getElementById("Registrar");
 
-const boton_enviar = document.getElementById("Registrar"); 
-console.log(boton_enviar);
+boton_enviar.addEventListener("click", function () {
 
-boton_enviar.addEventListener("click", () => {
-    // Al hacer clic, primero ejecutamos el saludo (que llama al bucle)
-    hacer_saludo();
+    // Obtener datos del formulario
+    let nombre = document.getElementById("nombre").value;
+    let apellido = document.getElementById("apellido").value;
+    let rol = document.getElementById("rol").value;
 
-    let info_storage = localStorage.getItem("cliente");
-    console.log(info_storage);
-    
-    // Guardamos los datos en el localStorage
-    localStorage.setItem("info_cliente", JSON.stringify(info_cliente));
-    localStorage.setItem("info_token", JSON.stringify([]));
-    localStorage.setItem("info_api", JSON.stringify([]));
-    localStorage.setItem("info_producto", JSON.stringify([]));
+    // Crear el objeto cliente
+    let cliente = new ClienteModelo(nombre, apellido, rol);
+
+    // Validar nombre
+    if (cliente.validar_nombre() == true) {
+
+        hacer_saludo(cliente.get_nombre());
+
+        // Crear el modelo de almacenamiento
+        let api = new api_modelo();
+
+        // Guardar cliente
+        api.guardar_cliente("clientes", cliente);
+
+    } else {
+
+        alert("El nombre debe tener más de 3 caracteres.");
+
+    }
+
+});
+
+const boton_imprimir = document.getElementById("imprimir");
+
+boton_imprimir.addEventListener("click", function () {
+
+    let api = new api_modelo();
+
+    api.imprimir_clientes();
+
 });

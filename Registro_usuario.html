@@ -1,16 +1,45 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registro de Cliente</title>
-  </head>
-  <body>
+</head>
+
+<body>
+
     <h1>Registro de Cliente</h1>
+
+    <div>
+        <label>Nombre:</label>
+        <input type="text" id="nombre">
+    </div>
+
+    <br>
+
+    <div>
+        <label>Apellido:</label>
+        <input type="text" id="apellido">
+    </div>
+
+    <br>
+
+    <div>
+        <label>Rol:</label>
+        <input type="text" id="rol">
+    </div>
+
+    <br>
+
     <button id="Registrar">Registrar</button>
-  </body>
-  <script>
-    type = "module ";
-    src=",/Controlador.js"
-  </script>
+
+    <button id="imprimir">Imprimir</button>
+
+    <h2 id="saludo"></h2>
+
+    <script type="module" src="./Controlador.js"></script>
+
+</body>
+
 </html>
