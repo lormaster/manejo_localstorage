@@ -1,61 +1,33 @@
-import ClienteModelo from "./cliente_modelo.js";
-import { api_modelo } from "./api_modelo.js";
+let miApi = new ApiModelo();
 
-function hacer_bucle() {
+let form = document.getElementById('formCliente');
+let saludoDiv = document.getElementById('saludo');
 
-    for (let i = 0; i < 100000; i++) {
+form.addEventListener('submit', function(e) {
+  e.preventDefault();
 
-    }
+  let nombre = form.nombre.value.trim();
+  let apellido = form.apellido.value.trim();
+  let rol = form.rol.value.trim();
 
-}
+  if (!nombre || !apellido || !rol) {
+    saludoDiv.textContent = 'Por favor completa todos los campos.';
+    return;
+  }
 
-function hacer_saludo(nombre) {
+  let cliente = new Cliente(nombre, apellido, rol);
 
-    hacer_bucle();
+  if (!cliente.esNombreValido()) {
+    saludoDiv.textContent = 'El nombre debe tener más de 3 letras.';
+    return;
+  }
 
-    console.log("Hola " + nombre);
+  let fueGuardado = miApi.guardarCliente(cliente);
 
-    document.getElementById("saludo").innerHTML = "Hola " + nombre;
-
-}
-
-const boton_enviar = document.getElementById("Registrar");
-
-boton_enviar.addEventListener("click", function () {
-
-    // Obtener datos del formulario
-    let nombre = document.getElementById("nombre").value;
-    let apellido = document.getElementById("apellido").value;
-    let rol = document.getElementById("rol").value;
-
-    // Crear el objeto cliente
-    let cliente = new ClienteModelo(nombre, apellido, rol);
-
-    // Validar nombre
-    if (cliente.validar_nombre() == true) {
-
-        hacer_saludo(cliente.get_nombre());
-
-        // Crear el modelo de almacenamiento
-        let api = new api_modelo();
-
-        // Guardar cliente
-        api.guardar_cliente("clientes", cliente);
-
-    } else {
-
-        alert("El nombre debe tener más de 3 caracteres.");
-
-    }
-
-});
-
-const boton_imprimir = document.getElementById("imprimir");
-
-boton_imprimir.addEventListener("click", function () {
-
-    let api = new api_modelo();
-
-    api.imprimir_clientes();
-
+  if (fueGuardado) {
+    saludoDiv.textContent = '¡Hola, ' + cliente.nombre + '! Registro guardado exitosamente.';
+    form.reset();
+  } else {
+    saludoDiv.textContent = 'El usuario ' + cliente.nombre + ' ' + cliente.apellido + ' ya existe.';
+  }
 });

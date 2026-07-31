@@ -1,45 +1,41 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registro de Cliente</title>
+    <title>Modulo de Registro</title>
+    <style>
+        .campo { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; }
+    </style>
 </head>
-
 <body>
 
-    <h1>Registro de Cliente</h1>
+    <h2>Registro de Clientes</h2>
 
-    <div>
-        <label>Nombre:</label>
-        <input type="text" id="nombre">
-    </div>
+    <form id="formCliente" autocomplete="off">
+        <div class="campo">
+            <label for="nombre">Nombre:</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Ingrese nombre">
+        </div>
 
-    <br>
+        <div class="campo">
+            <label for="apellido">Apellido:</label>
+            <input type="text" id="apellido" name="apellido" placeholder="Ingrese apellido">
+        </div>
 
-    <div>
-        <label>Apellido:</label>
-        <input type="text" id="apellido">
-    </div>
+        <div class="campo">
+            <label for="rol">Rol del usuario:</label>
+            <input type="text" id="rol" name="rol" placeholder="Ej. Administrador">
+        </div>
 
-    <br>
+        <button type="submit" id="btnRegistrar">Guardar Cliente</button>
+    </form>
 
-    <div>
-        <label>Rol:</label>
-        <input type="text" id="rol">
-    </div>
+    <div id="saludo" style="margin-top: 15px; font-weight: bold;"></div>
 
-    <br>
-
-    <button id="Registrar">Registrar</button>
-
-    <button id="imprimir">Imprimir</button>
-
-    <h2 id="saludo"></h2>
-
-    <script type="module" src="./Controlador.js"></script>
+    <script src="Cliente_modelo.js"></script>
+    <script src="Api_modelo.js"></script>
+    <script src="Controlador.js"></script>
 
 </body>
-
 </html>
